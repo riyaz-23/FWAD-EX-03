@@ -1,0 +1,18 @@
+<h2>Student Management System</h2>
+<a href="{% url 'add_student' %}">Add Student</a>
+<table border="1" cellpadding="8">
+  <tr><th>Name</th><th>Register No.</th><th>Department</th><th>Course</th><th>Email</th><th>Actions</th></tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.register_number }}</td>
+    <td>{{ s.department }}</td>
+    <td>{{ s.course }}</td>
+    <td>{{ s.email }}</td>
+    <td>
+      <a href="{% url 'update_student' s.id %}">Update</a>
+      <a href="{% url 'delete_student' s.id %}">Delete</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
